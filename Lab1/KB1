@@ -1,5 +1,8 @@
-woman(ria).
-woman(jo).
-woman(yogita).
-playsAirGuitar(jo).
-party.
+student(anita).
+teacher(bikash).
+student(chitra).
+female(anita).
+female(chitra).
+playsGuitar(bikash).
+palysFootball(anita).
+collegeFestival.
