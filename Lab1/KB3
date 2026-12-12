@@ -1,0 +1,9 @@
+happy(vanu).
+listens2Music(bhoj).
+playsAirGuitar(vanu):-
+listens2Music(vanu),
+happy(vanu).
+playsAirGuitar(bhoj):-
+happy(bhoj).
+playsAirGuitar(bhoj):-
+listens2Music(bhoj).
