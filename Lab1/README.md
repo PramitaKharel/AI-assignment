@@ -1,29 +1,56 @@
 KB1
-1 ?- woman(ria).
+1 ?- student(anita).
 true.
-2 ?- playsAirGuitar(ria).
+2 ?- female(chitra).
+true.
+3 ?- playsGuitar(anita).
+false.
+4 ?- collegeFestival.
+true.
+5 ?- teacher(anita).
 false.
 KB2
-1 ?- listens2Music(ria).
+1 ?- happy(chitra).
 true.
-2 ?- playsAirGuitar(yogita).
+2 ?- playsGuitar(anita).
 true.
-3 ?- listens2Music(yogita).
+3 ?- playsGuitar(anish).
+false.
+4 ?- listensToMusic(chitra).
 true.
 KB3
-1 ?- happy(vanu).
+1 ?- happy(bikash).
 true.
-2 ?- playsAirGuitar(bhoj).
+2 ?- listensToMusic(bikash).
+false.
+3 ?- playsGuitar(chitra).
+false.
+4 ?- playsGuitar(bikash).
 true.
 KB4
-1 ?- loves(madan,ria).
-true.
-2 ?- loves(jo,ria).
-false.
+1 ?- female(X).
+X = anita ;
+X = chitra ;
+X = diya.
+2 ?- admires(bikash,X).
+X = anita ;
+X = chitra.
+3 ?- admire(anita,X).
+X = rohan.
 KB5
-1 ?- loves(vanu,ria).
+1 ?- jealous(anita,bikash).
 true.
-2 ?- loves(honey_bunny,pumpkin).
-true.
-3 ?- loves(vanu,madan).
-false
+2 ?- jealous(anita,W).
+W = anita ;
+W = bikash.
+3 ?- jealous(anita,chitra).
+false.
+4 ?- jealous(X,Y).
+X = Y, Y = anita ;
+X = anita,
+Y = bikash ;
+X = bikash,
+Y = anita ;
+X = Y, Y = bikash ;
+X = Y, Y = chitra ;
+X = Y, Y = deepak.
