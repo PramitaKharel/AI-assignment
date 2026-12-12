@@ -1,7 +1,7 @@
-woman(ria).
-woman(jo).
-woman(yogita).
-loves(vanu,ria).
-loves(madan,ria).
-loves(pumpkin,honey_bunny).
-loves(honey_bunny,pumpkin).
+female(anita).
+female(chitra).
+female(diya).
+admires(bikash,anita).
+admires(bikash,chitra).
+admires(rohan,diya).
+admire(anita,rohan).
