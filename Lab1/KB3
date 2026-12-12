@@ -1,9 +1,11 @@
-happy(vanu).
-listens2Music(bhoj).
-playsAirGuitar(vanu):-
-listens2Music(vanu),
-happy(vanu).
-playsAirGuitar(bhoj):-
-happy(bhoj).
-playsAirGuitar(bhoj):-
-listens2Music(bhoj).
+happy(bikash).
+listensToMusic(chitra).
+%conjunction(AND)
+playsGuitar(chitra):-
+    listensToMusic(chitra),
+    happy(chitra).
+%disjunction(OR)
+playsGuitar(bikash):-
+    listensToMusic(bikash).
+playsGuitar(bikash):-
+    happy(bikash).
