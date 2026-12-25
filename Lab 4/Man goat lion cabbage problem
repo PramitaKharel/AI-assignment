@@ -1,108 +1,127 @@
-# Man, Goat, Lion and Cabbage Problem
-
+# Man, lion, Goat and Cabbage problem
 from collections import deque
 
-# Initial state: All are on the left bank (0)
-# 0 = Left bank, 1 = Right bank
-initial = (0, 0, 0, 0)
+initial_state = (0, 0, 0, 0)
+goal_state = (1, 1, 1, 1)
 
-# Goal state: All are on the right bank
-goal = (1, 1, 1, 1)
+# Production rules
+rules = [
+    (-1, "Man crosses alone"),
+    (0, "Man takes Lion"),
+    (1, "Man takes Goat"),
+    (2, "Man takes Cabbage")
+]
 
-names = ["Man", "Goat", "Lion", "Cabbage"]
+# State validation
+def is_valid(state):
+    f, l, g, c = state
 
-# Check whether a state is safe
-def is_safe(state):
-    m, g, l, c = state
-
-    # Goat cannot be left alone with lion
-    if g == l and m != g:
+    if l == g and f != l:
         return False
 
-    # Goat cannot be left alone with cabbage
-    if g == c and m != g:
+    if g == c and f != g:
         return False
 
     return True
 
 
-# Generate possible next states
-def get_next_states(state):
-    m, g, l, c = state
+# Successor function
+def successor(state):
     next_states = []
+    f, l, g, c = state
 
-    # Man crosses alone
-    new_state = (1-m, g, l, c)
-    if is_safe(new_state):
-        next_states.append(new_state)
+    for item, action in rules:
+        new_state = list(state)
+        new_state[0] = 1 - f
 
-    # Man takes goat, lion or cabbage
-    for i in range(1, 4):
-        items = list(state)
+        if item != -1:
+            if state[item + 1] != f:
+                continue
 
-        # Item must be on the same bank as man
-        if state[i] == m:
-            items[0] = 1-m
-            items[i] = 1-items[i]
+            new_state[item + 1] = 1 - f
 
-            new_state = tuple(items)
+        new_state = tuple(new_state)
 
-            if is_safe(new_state):
-                next_states.append(new_state)
+        if is_valid(new_state):
+            next_states.append((new_state, action))
 
     return next_states
 
 
-# Breadth First Search (BFS)
-def solve():
-    queue = deque([(initial, [])])
-    visited = {initial}
+# BFS Search Algorithm
+def bfs_search():
+    queue = deque([(initial_state, [])])
+    visited = {initial_state}
 
     while queue:
         state, path = queue.popleft()
-        path = path + [state]
 
-        if state == goal:
+        if state == goal_state:
             return path
 
-        for next_state in get_next_states(state):
-            if next_state not in visited:
-                visited.add(next_state)
-                queue.append((next_state, path))
+        for new_state, action in successor(state):
+            if new_state not in visited:
+                visited.add(new_state)
+                queue.append(
+                    (new_state, path + [(action, new_state)])
+                )
 
     return None
 
 
-# Display solution
-solution = solve()
+# Display output
+result = bfs_search()
 
-if solution:
-    print("Solution Found!\n")
+print("MAN, LION, GOAT AND CABBAGE PROBLEM")
+print("=" * 105)
 
-    for step, state in enumerate(solution):
-        print("Step", step, ":", end=" ")
+print(f"{'Step':<8}{'Farmer':<15}{'Lion':<15}"
+      f"{'Goat':<15}{'Cabbage':<15}{'Action':<25}")
 
-        for i in range(4):
-            side = "Right" if state[i] == 1 else "Left"
-            print(names[i] + " - " + side, end=" | ")
+print("-" * 105)
 
-        print()
+print(f"{0:<8}{'Left':<15}{'Left':<15}"
+      f"{'Left':<15}{'Left':<15}{'Initial State':<25}")
 
-    print("\nTotal crossings:", len(solution)-1)
+if result is not None:
+
+    for i, (action, state) in enumerate(result, 1):
+
+        positions = [
+            "Right" if x == 1 else "Left"
+            for x in state
+        ]
+
+        f, l, g, c = positions
+
+        print(f"{i:<8}{f:<15}{l:<15}"
+              f"{g:<15}{c:<15}{action:<25}")
+
+    print("-" * 105)
+    print("Total moves:", len(result))
+    print("Goal reached successfully!")
 
 else:
     print("No solution found.")
 
-**Output**
-Solution Found!
 
-Step 0 : Man - Left | Goat - Left | Lion - Left | Cabbage - Left | 
-Step 1 : Man - Right | Goat - Right | Lion - Left | Cabbage - Left | 
-Step 2 : Man - Left | Goat - Right | Lion - Left | Cabbage - Left | 
-Step 3 : Man - Right | Goat - Right | Lion - Right | Cabbage - Left | 
-Step 4 : Man - Left | Goat - Left | Lion - Right | Cabbage - Left | 
-Step 5 : Man - Right | Goat - Left | Lion - Right | Cabbage - Right | 
-Step 6 : Man - Left | Goat - Left | Lion - Right | Cabbage - Right | 
-Step 7 : Man - Right | Goat - Right | Lion - Right | Cabbage - Right | 
+##Output
+MAN, LION, GOAT AND CABBAGE PROBLEM
+=========================================================================================================
+Step    Farmer         Lion           Goat           Cabbage        Action                   
+---------------------------------------------------------------------------------------------------------
+0       Left           Left           Left           Left           Initial State            
+1       Right          Left           Right          Left           Man takes Goat           
+2       Left           Left           Right          Left           Man crosses alone        
+3       Right          Right          Right          Left           Man takes Lion           
+4       Left           Right          Left           Left           Man takes Goat           
+5       Right          Right          Left           Right          Man takes Cabbage        
+6       Left           Right          Left           Right          Man crosses alone        
+7       Right          Right          Right          Right          Man takes Goat           
+---------------------------------------------------------------------------------------------------------
+Total moves: 7
+Goal reached successfully!
 
-Total crossings: 7
+     
+  
+
