@@ -54,3 +54,11 @@ Y = anita ;
 X = Y, Y = bikash ;
 X = Y, Y = chitra ;
 X = Y, Y = deepak.
+
+##Knowledge Base This program demonstrates basic Prolog concepts using five knowledge bases. It contains facts and rules related to college students, activities, interests, admiration, and jealousy.
+
+Fact: Represents information and ends with a period (".").
+Rule (":-"): Defines a condition that must be satisfied.
+AND (","): All conditions must be true.
+OR (";"): At least one condition must be true.
+Variable: Starts with a capital letter (e.g., "X", "Y").
