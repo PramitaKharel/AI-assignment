@@ -1,0 +1,108 @@
+# Man, Goat, Lion and Cabbage Problem
+
+from collections import deque
+
+# Initial state: All are on the left bank (0)
+# 0 = Left bank, 1 = Right bank
+initial = (0, 0, 0, 0)
+
+# Goal state: All are on the right bank
+goal = (1, 1, 1, 1)
+
+names = ["Man", "Goat", "Lion", "Cabbage"]
+
+# Check whether a state is safe
+def is_safe(state):
+    m, g, l, c = state
+
+    # Goat cannot be left alone with lion
+    if g == l and m != g:
+        return False
+
+    # Goat cannot be left alone with cabbage
+    if g == c and m != g:
+        return False
+
+    return True
+
+
+# Generate possible next states
+def get_next_states(state):
+    m, g, l, c = state
+    next_states = []
+
+    # Man crosses alone
+    new_state = (1-m, g, l, c)
+    if is_safe(new_state):
+        next_states.append(new_state)
+
+    # Man takes goat, lion or cabbage
+    for i in range(1, 4):
+        items = list(state)
+
+        # Item must be on the same bank as man
+        if state[i] == m:
+            items[0] = 1-m
+            items[i] = 1-items[i]
+
+            new_state = tuple(items)
+
+            if is_safe(new_state):
+                next_states.append(new_state)
+
+    return next_states
+
+
+# Breadth First Search (BFS)
+def solve():
+    queue = deque([(initial, [])])
+    visited = {initial}
+
+    while queue:
+        state, path = queue.popleft()
+        path = path + [state]
+
+        if state == goal:
+            return path
+
+        for next_state in get_next_states(state):
+            if next_state not in visited:
+                visited.add(next_state)
+                queue.append((next_state, path))
+
+    return None
+
+
+# Display solution
+solution = solve()
+
+if solution:
+    print("Solution Found!\n")
+
+    for step, state in enumerate(solution):
+        print("Step", step, ":", end=" ")
+
+        for i in range(4):
+            side = "Right" if state[i] == 1 else "Left"
+            print(names[i] + " - " + side, end=" | ")
+
+        print()
+
+    print("\nTotal crossings:", len(solution)-1)
+
+else:
+    print("No solution found.")
+
+**Output**
+Solution Found!
+
+Step 0 : Man - Left | Goat - Left | Lion - Left | Cabbage - Left | 
+Step 1 : Man - Right | Goat - Right | Lion - Left | Cabbage - Left | 
+Step 2 : Man - Left | Goat - Right | Lion - Left | Cabbage - Left | 
+Step 3 : Man - Right | Goat - Right | Lion - Right | Cabbage - Left | 
+Step 4 : Man - Left | Goat - Left | Lion - Right | Cabbage - Left | 
+Step 5 : Man - Right | Goat - Left | Lion - Right | Cabbage - Right | 
+Step 6 : Man - Left | Goat - Left | Lion - Right | Cabbage - Right | 
+Step 7 : Man - Right | Goat - Right | Lion - Right | Cabbage - Right | 
+
+Total crossings: 7
